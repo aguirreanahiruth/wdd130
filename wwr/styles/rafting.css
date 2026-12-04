@@ -1,5 +1,5 @@
 :root {
-    --primary-collor: rgb(7, 91, 151);
+    --primary-color: rgb(7, 91, 151);
     --accent1-color: rgb(4, 4, 61);
     --accent2-color: rgb(4, 81, 30);
     --white-color: rgb(255 255 255);
@@ -18,6 +18,7 @@
 body {
     font-family: var(--body-font);
     color: var(--accent1-color);
+    line-height: 1.2;
 }
 
 header,
@@ -30,20 +31,9 @@ footer {
 header,
 footer {
     background-color: var(--background-color1);
-    padding: 0.5rem 1rem;
+    padding: 0.75rem 1rem;
     border: 1px solid var(--accent2-color);
     border-radius: 5px;
-}
-
-footer {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-footer p {
-    flex: 1;
-    text-align: center;
 }
 
 header {
@@ -57,20 +47,6 @@ header img {
     height: auto;
 }
 
-h1,
-h2 {
-    font-family: var(--heading-font);
-    color: var(--primary-collor);
-}
-
-nav,
-p,
-section,
-article {
-    margin: 16px;
-    padding: 8px;
-}
-
 header nav ul {
     display: flex;
     list-style: none;
@@ -81,6 +57,32 @@ header nav a {
     color: var(--accent1-color);
     text-decoration: none;
     font-weight: 700;
+}
+
+header nav a:hover {
+    text-decoration: underline;
+}
+
+footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+footer p {
+    flex: 1;
+    text-align: center;
+}
+
+h2 {
+    font-family: var(--heading-font);
+    color: var(--primary-color);
+}
+
+section,
+article {
+    margin: 16px;
+    padding: 8px;
 }
 
 .socialmedia {
@@ -97,6 +99,8 @@ header nav a {
     height: auto;
 }
 
+/*Home and About Hero*/
+
 .hero {
     position: relative;
 }
@@ -107,19 +111,13 @@ header nav a {
     height: auto;
 }
 
-.hero article p {
-    margin: 0;
-    padding: 0;
-}
-
 .hero h1 {
     position: absolute;
     top: 20px;
     width: 100%;
     padding: 16px;
     text-align: center;
-    opacity: 0.7;
-    background-color: var(--accent1-color);
+    background-color: rgba(4, 4, 61, 0.8);
     color: var(--white-color);
 }
 
@@ -129,8 +127,7 @@ header nav a {
     width: 95%;
     padding: 16px;
     text-align: center;
-    opacity: 0.7;
-    background-color: var(--accent2-color);
+    background-color: rgba(4, 81, 30, 0.8);
     color: var(--white-color);
     display: flex;
     align-items: center;
@@ -138,14 +135,22 @@ header nav a {
 }
 
 .hero article img {
-    float: right;
     width: 120px;
     height: auto;
     order: 2;
 }
 
-.adventures h2 {
+/* Adventures and History*/
+
+.adventures h2,
+.adventures figcaption,
+.history h2,
+.company-info,
+.employees {
     text-align: center;
+}
+
+.adventures h2 {
     margin-bottom: 16px;
 }
 
@@ -155,59 +160,59 @@ header nav a {
     gap: 10px;
 }
 
-.adventures figure {
+.adventures figure,
+.employee-profiles figure {
     margin: 0;
 }
 
-.adventures img {
+.adventures img,
+.history img {
     width: 100%;
     height: auto;
     display: block;
 }
 
 .adventures figcaption {
-    text-align: center;
     font-size: 1rem;
     padding-top: 4px;
 }
 
 .history {
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-columns: repeat(3, 1fr);
     align-items: center;
     gap: 16px;
 }
 
 .history h2 {
     grid-column: 1 / -1;
-    text-align: center;
 }
 
-.history img {
-    width: 100%;
-    height: auto;
-}
+/* Contact Page */
 
 .company-info {
-    text-align: center;
     margin: 2rem auto;
-    max-width: 600px;
+    max-width: 840px;
+    background-color: rgb(7, 91, 151, 0.75);
+    border: 2px solid var(--accent1-color);
+    border-radius: 6px;
 }
 
 .company-info h1 {
-    color: var(--primary-collor);
-    margin-bottom: .75rem;
+    margin-bottom: .55rem;
+    color: var(--white-color);
 }
 
 .company-info p {
     line-height: 1.6;
+    color: var(--white-color);
 }
 
 .contact-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 0.5rem;
-    align-items: center;
+    gap: 1rem;
+    align-items: stretch;
     margin: 0 auto;
 }
 
@@ -215,7 +220,7 @@ header nav a {
     width: 100%;
     height: 100%;
     min-height: 300px;
-    border: 1px solid var(--white-color);
+    border-radius: 6px;
 }
 
 .contact-grid form {
@@ -243,6 +248,10 @@ header nav a {
     font-family: inherit;
 }
 
+.contact-grid textarea {
+    resize: vertical;
+}
+
 .radio-group {
     display: flex;
     flex-direction: column;
@@ -268,7 +277,7 @@ header nav a {
 }
 
 .contact-grid button[type="submit"] {
-    background-color: var(--primary-collor);
+    background-color: var(--primary-color);
     color: var(--white-color);
     font-size: 1rem;
     font-weight: 700;
@@ -284,7 +293,6 @@ header nav a {
 }
 
 .employees {
-    text-align: center;
     margin: 3rem 0;
     padding: 1.5rem;
     border: 1px solid var(--accent2-color);
@@ -301,10 +309,6 @@ header nav a {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 1.5rem;
-}
-
-.employee-profiles figure {
-    margin: 0;
 }
 
 .employee-profiles img {
