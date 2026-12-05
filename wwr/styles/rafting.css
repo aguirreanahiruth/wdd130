@@ -170,7 +170,7 @@ article {
 }
 
 .hero .hero-box a:hover {
-    text-decoration: underline;
+    background-color: var(--white-color);
     border-radius: 6px;
 }
 
