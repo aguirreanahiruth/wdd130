@@ -535,7 +535,7 @@ article {
     order: 2;
 }
 
-.trip-card h3 {
+.trip-card h2 {
     font-family: var(--heading-font);
     color: var(--white-color);
     margin-bottom: 0.4rem;
